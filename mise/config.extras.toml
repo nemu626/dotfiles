@@ -21,8 +21,6 @@ yq = "latest"
 "cargo:rust_tree" = "latest"
 
 # AI tools
-gemini-cli = "latest"
-claude = "latest"
 herdr = "latest"
 "npm:difit" = "latest"
 "npm:hunkdiff" = "latest"
