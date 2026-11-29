@@ -60,9 +60,34 @@ macOSでHomebrewを使う場合は、`mac/`内のスクリプトを使います�
 ./mac/create_link.sh
 ```
 
+#### Fedora (CLI / TUI のみ)
+
+FedoraでHyprlandなどのGUI環境を入れず、CLI / TUIのみをセットアップする場合は、`fedora/`内のスクリプトを使います。
+
+```bash
+# まとめてセットアップ（base -> CLI/TUIツール -> シンボリックリンク）
+./fedora/setup.sh
+
+# mise/config.extras.toml の追加ツールもまとめて導入したい場合
+./fedora/setup.sh --extras
+```
+
+個別に実行する場合:
+
+```bash
+# ベースパッケージ（zsh, git, ビルドツール, mise, starship, sheldon）
+./fedora/install_base.sh
+
+# CLI / TUI ツール（dnf + 未提供ツールのフォールバック + mise/config.toml）
+./fedora/install_cli_tools.sh
+
+# CLI / TUI 向けのシンボリックリンク（GUI設定は除外）とデフォルトシェル設定
+./fedora/create_link.sh
+```
+
 #### miseの設定
 
-共通設定は `mise/config.toml` にまとめ、両OSのリンク作成スクリプトから
+共通設定は `mise/config.toml` にまとめ、各OSのリンク作成スクリプトから
 `~/.config/mise/config.toml` にリンクします。既存のファイルはバックアップされます。
 別のマシンで適用するときは、そのマシン固有のツール指定を共通設定と比較してからリンクしてください。
 
