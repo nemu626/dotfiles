@@ -147,3 +147,7 @@ compdef _swap_plan swap-plan
 # druk
 export PATH="$HOME/.druk/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/narugal/.local/bin:$PATH"

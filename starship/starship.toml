@@ -21,6 +21,9 @@ symbol = " "
 [conda]
 symbol = " "
 
+[container]
+disabled = true
+
 [crystal]
 symbol = " "
 
