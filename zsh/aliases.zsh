@@ -3,21 +3,38 @@
 # ==========================================
 # Modern CLI Replacements
 # ==========================================
-alias ls='eza --icons --group-directories-first'
+# Only override standard commands in a human-facing interactive shell.
+() {
+    local prefs="$HOME/.config/dotfiles/zsh-replacements"
+    local name replacement required
+    local -a enabled
+    if [[ -f $prefs ]]; then
+        enabled=("${(@f)$(<"$prefs")}")
+    fi
+    [[ -o interactive && -t 0 && -z ${ZSH_EXECUTION_STRING-} ]] || return 0
+    while read -r name replacement; do
+        # Remove stale definitions when reloading after a selection change.
+        if [[ ${aliases[$name]-} == "$replacement" ]]; then
+            unalias "$name"
+        fi
+        [[ ${DOTFILES_NO_ALIASES:-0} != 1 ]] || continue
+        if [[ -f $prefs ]]; then
+            (( ${enabled[(Ie)$name]} )) || continue
+        elif [[ $name == cat ]]; then
+            # Keep the previous defaults until the first setup.
+            continue
+        fi
+        required=${replacement%% *}
+        [[ $name == cd ]] && required=zoxide
+        (( $+commands[$required] )) && alias "$name=$replacement"
+    done < "$HOME/.config/zsh/replacements.txt"
+    return 0
+}
+
 alias ll='eza -la --icons --group-directories-first --git'
 alias la='eza -a --icons --group-directories-first'
 alias lt='eza --tree --icons --level=2'
-alias tree='eza --tree --icons'
 
-# alias cat='bat --paging=never'
-alias less='bat --paging=always'
-
-alias grep='rg'
-alias find='fd'
-alias du='dust'
-alias top='btm'
-
-alias cd='z'
 # ==========================================
 # Navigation
 # ==========================================
@@ -53,8 +70,6 @@ alias gui='gitui'
 # Editor
 # ==========================================
 alias v='nvim'
-alias vi='nvim'
-alias vim='nvim'
 
 # ==========================================
 # System
@@ -85,11 +100,6 @@ alias j='jobs -l'
 alias path='echo $PATH | tr ":" "\n"'
 alias now='date +"%Y-%m-%d %H:%M:%S"'
 alias week='date +%V'
-
-alias mkdir='mkdir -pv'
-alias cp='cp -iv'
-alias mv='mv -iv'
-alias rm='rm -iv'
 
 if [[ $OSTYPE == darwin* ]]; then
     alias ports='lsof -nP -iTCP -sTCP:LISTEN -iUDP'

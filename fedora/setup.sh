@@ -19,6 +19,7 @@ Runs the full Fedora CLI / TUI setup:
   3. ./fedora/create_link.sh
 
 Options:
+  --yes       Accept all selections
   --extras    Also install optional tools from mise/config.extras.toml
   --no-chsh   Skip changing the default login shell to zsh
   -h, --help  Show this help message
@@ -27,6 +28,7 @@ EOF
 
 while (( $# > 0 )); do
     case "$1" in
+        --yes) CLI_ARGS+=(--yes) ;;
         --extras)
             CLI_ARGS+=(--extras)
             ;;
@@ -46,6 +48,5 @@ while (( $# > 0 )); do
     shift
 done
 
-"$SCRIPT_DIR/install_base.sh"
-"$SCRIPT_DIR/install_cli_tools.sh" "${CLI_ARGS[@]}"
+bash "$SCRIPT_DIR/../install/run.sh" fedora all "${CLI_ARGS[@]}"
 "$SCRIPT_DIR/create_link.sh" "${LINK_ARGS[@]}"

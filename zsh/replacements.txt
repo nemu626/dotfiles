@@ -1,0 +1,15 @@
+cat bat --paging=never
+ls eza --icons --group-directories-first
+tree eza --tree --icons
+less bat --paging=always
+grep rg
+find fd
+du dust
+top btm
+cd z
+vi nvim
+vim nvim
+mkdir mkdir -pv
+cp cp -iv
+mv mv -iv
+rm rm -iv
